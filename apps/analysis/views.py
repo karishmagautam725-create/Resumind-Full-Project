@@ -13,7 +13,6 @@ from apps.analysis.models import ResumeAnalysis
 from apps.jobs.models import JobDescription
 from core.pagination import StandardResultPagination
 from .models import Resume
-from services.ats_service import analyze_resume
 from .serializers import AnalysisListSerializer,AnalysisDetailSerializer
 from rest_framework import generics
 from core.cache import clear_dashboard_cache
@@ -70,17 +69,19 @@ class ResumeAnalysisAPIView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        process_analysis.delay(
-            resume.id,
-            job.id,
+        analysis = ResumeAnalysis.objects.create(
+            resume=resume,
+            job_description=job,
+            status="processing",
         )
+        process_analysis.delay(analysis.id)
 
         logger.info(f"Analysis task queued for resume {resume.id}")
 
         return Response(
             {
                 "message": "Analysis started successfully.",
-                "resume_id": resume.id,
+                "analysis_id": analysis.id,
                 "status": "processing",
             },
             status=status.HTTP_202_ACCEPTED,

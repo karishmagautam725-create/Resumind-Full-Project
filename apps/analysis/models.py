@@ -5,6 +5,12 @@ from apps.resumes.models import Resume
 
 # Create your models here.
 class ResumeAnalysis(models.Model):
+    STATUS_CHOICES = (
+        ("processing", "Processing"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    )
+
     resume=models.ForeignKey(
         Resume,
         on_delete=models.CASCADE,
@@ -25,6 +31,8 @@ class ResumeAnalysis(models.Model):
     strength=models.JSONField(default=list)
     weaknesses=models.JSONField(default=list)
     ai_suggestion=models.JSONField(default=list)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="completed")
+    error_message = models.CharField(max_length=255, blank=True)
     processing_time=models.FloatField(
         null=True,
         blank=True,
