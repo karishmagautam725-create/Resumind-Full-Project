@@ -23,3 +23,18 @@ class JobDescriptionListAPIVIEW(generics.ListAPIView):
     def  get_queryset(self):
             return JobDescription.objects.filter(user=self.request.user).order_by("-created_at")
 
+class JobDescriptionUpdateAPIVIEW(generics.UpdateAPIView):
+     serializer_class=JobDescriptionSerializer
+     permission_classes=[IsAuthenticated]
+     def  get_queryset(self):
+                 return JobDescription.objects.filter(user=self.request.user).order_by("-created_at")
+
+class JobDescriptionDeleteAPIVIEW(generics.DestroyAPIView):
+      serializer_class=JobDescriptionSerializer
+      permission_classes=[IsAuthenticated]
+      def  get_queryset(self):
+                       return JobDescription.objects.filter(user=self.request.user).order_by("-created_at")
+     
+
+
+
