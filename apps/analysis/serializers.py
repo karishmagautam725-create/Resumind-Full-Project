@@ -6,7 +6,7 @@ class AnalysisListSerializer(serializers.ModelSerializer):
       job_description_title=serializers.CharField(source="job_description.title",read_only=True)
       class Meta:
             model=ResumeAnalysis
-            fields=["id","resume_title","job_description_title","ats_score","created_at"]
+            fields=["id","resume_title","job_description_title","ats_score","match_score","created_at"]
 
 class AnalysisDetailSerializer(serializers.ModelSerializer):
       resume_title=serializers.CharField(source="resume.title",read_only=True)
